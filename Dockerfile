@@ -3,4 +3,5 @@ WORKDIR /app
 COPY build.gradle settings.gradle ./
 RUN gradle dependencies --no-daemon
 COPY src ./src
-CMD ["gradle", "bootRun", "--no-daemon"]
+RUN gradle build
+CMD ["java", "-jar", "build/libs/VK_internship_grpcService-1.0.jar"]

@@ -18,7 +18,7 @@
 - Запустите контейнеры командой `docker compose up -d`
 
 После запуска контейнеров, GRPC сервис будет доступен на хосте localhost с портом 6565. Проверить работоспособность сервиса можно утилитой `grpcurl`. Примеры запросов:
-- `grpcurl -plaintext -d '{"key":"hello","value":"d29ybGQ="}' localhost:6565 kvstore:KvStore/Put`
+- `grpcurl -plaintext -d '{"key":"hello","value":"d29ybGQ="}' localhost:6565 kvstore.KvStore/Put`
 - `grpcurl -plaintext -d '{"key":"hello"}' localhost:6565 kvstore.KvStore/Get`
 - `grpcurl -plaintext -d '{"key":"hello"}' localhost:6565 kvstore.KvStore/Delete`
 - `grpcurl -plaintext -d '{"key_since":"hello","key_to":"hellow"}' localhost:6565 kvstore.KvStore/Range`

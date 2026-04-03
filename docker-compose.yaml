@@ -1,0 +1,27 @@
+services:
+  spring_app:
+    build: .
+    container_name: spring_app
+    ports:
+      - "6565:6565"
+    volumes:
+      - .:/app
+    environment:
+      - GRPC_PORT=6565
+      - TARANTOOL_HOST=tarantool
+      - TARANTOOL_PORT=3301
+    depends_on:
+      - tarantool
+    networks:
+      - app_net
+  tarantool:
+    image: tarantool/tarantool:3.2
+    container_name: tarantool
+    ports:
+      - "3301:3301"
+    networks:
+      - app_net
+
+networks:
+  app_net:
+    driver: bridge

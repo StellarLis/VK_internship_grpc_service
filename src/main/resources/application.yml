@@ -1,0 +1,8 @@
+spring:
+  application:
+    name: kvstore
+grpc:
+  server:
+    port: ${GRPC_PORT}
+tarantool_host: ${TARANTOOL_HOST}
+tarantool_port: ${TARANTOOL_PORT}

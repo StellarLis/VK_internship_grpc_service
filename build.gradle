@@ -39,16 +39,6 @@ protobuf {
             artifact = "io.grpc:protoc-gen-grpc-java:1.63.0"
         }
     }
-
-    /*
-    generateProtoTasks {
-        all().forEach { task ->
-            task.plugins {
-                create("grpc")
-            }
-        }
-    }
-     */
 }
 
 test {
